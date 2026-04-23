@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Syrus | Imperial Command Hub</title>
+  <meta name="author" content="Sekhar">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=Forum&family=Montserrat+Alternates:wght@100..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #05070a;
+      --royal-gold: #c5a059;
+      --royal-blue: #1e3a8a;
+      --text: #dfdfdf;
+      --surface: #0a0e14;
+      --border: rgba(197, 160, 89, 0.2);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Montserrat Alternates', sans-serif;
+      background-image: 
+        radial-gradient(circle at 50% 0%, rgba(30, 58, 138, 0.1) 0%, transparent 50%),
+        url('https://www.transparenttextures.com/patterns/dark-matter.png');
+      min-height: 100vh;
+    }
+
+    .imperial-nav {
+      border-bottom: 1px solid var(--border);
+      padding: 30px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(10, 14, 20, 0.8);
+      backdrop-filter: blur(10px);
+      position: sticky; top: 0; z-index: 100;
+    }
+
+    h1 {
+      font-family: 'Cinzel', serif;
+      font-size: 2.5rem;
+      letter-spacing: 5px;
+      color: var(--royal-gold);
+      text-transform: uppercase;
+      transition: 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    h1:hover {
+      letter-spacing: 15px;
+      text-shadow: 0 0 20px var(--royal-blue);
+    }
+
+    .hegemony-status {
+      font-family: 'Forum', serif;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--text);
+      opacity: 0.6;
+    }
+
+    .wrap {
+      max-width: 1100px;
+      margin: 60px auto;
+      padding: 0 40px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 40px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 45px;
+      position: relative;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 3px;
+      background: linear-gradient(90deg, var(--royal-gold), transparent);
+    }
+
+    h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.2rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      margin-bottom: 35px;
+      color: var(--royal-gold);
+    }
+
+    .conquest-meter {
+      margin-top: 20px;
+    }
+
+    input[type=range] {
+      width: 100%;
+      height: 2px;
+      background: #1a1e26;
+      appearance: none;
+      outline: none;
+      margin-bottom: 30px;
+    }
+
+    input[type=range]::-webkit-slider-thumb {
+      appearance: none;
+      width: 10px; height: 10px;
+      background: var(--royal-gold);
+      border-radius: 50%;
+      cursor: pointer;
+      box-shadow: 0 0 10px var(--royal-gold);
+    }
+
+    .expansion-track {
+      height: 8px;
+      background: #000;
+      border: 1px solid var(--border);
+      position: relative;
+    }
+
+    #progressBar {
+      height: 100%;
+      background: var(--royal-gold);
+      box-shadow: 0 0 20px rgba(197, 160, 89, 0.3);
+      transition: 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    input[type=text], textarea {
+      background: rgba(0,0,0,0.4);
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 20px;
+      font-family: inherit;
+      outline: none;
+      font-size: 0.9rem;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--royal-gold);
+      background: rgba(197, 160, 89, 0.05);
+    }
+
+    button[type=submit] {
+      background: var(--royal-gold);
+      color: #000;
+      border: none;
+      padding: 18px;
+      font-family: 'Cinzel', serif;
+      font-weight: 900;
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+      cursor: pointer;
+      text-transform: uppercase;
+    }
+
+    #taskList {
+      list-style: none;
+      margin-top: 30px;
+    }
+
+    #taskList li {
+      padding: 15px 0;
+      border-bottom: 1px solid rgba(197, 160, 89, 0.1);
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      color: #9ca3af;
+    }
+
+    .rm-btn {
+      color: var(--royal-gold);
+      cursor: pointer;
+      font-size: 0.7rem;
+      font-family: 'Cinzel', serif;
+    }
+
+    #themeToggle {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--royal-gold);
+      font-family: 'Cinzel', serif;
+      font-size: 0.6rem;
+      padding: 8px 15px;
+      cursor: pointer;
+      letter-spacing: 2px;
+    }
+  </style>
+</head>
+<body>
+  <nav class="imperial-nav">
+    <div>
+      <h1>SYRUS</h1>
+      <div class="hegemony-status">IMPERIAL PROTOCOL 7.0 // SECTOR ALPHA // <span style="font-weight: 800; color: var(--royal-gold);">IMPERIAL ARCHITECT: SEKHAR</span></div>
+    </div>
+    <button id="themeToggle">Recalibrate Throne</button>
+  </nav>
+
+  <main class="wrap">
+    <div class="grid">
+      <section class="card">
+        <h2>Conquest Expansion</h2>
+        <div class="conquest-meter">
+          <input id="progressInput" type="range" min="0" max="100" value="35" />
+          <div class="expansion-track"><div id="progressBar" style="width: 35%;"></div></div>
+          <p style="margin-top: 25px; font-size: 0.8rem; letter-spacing: 2px; color: var(--royal-gold);">DOMINANCE QUOTIENT: <span id="progressLabel">35</span>%</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Edicts & Decrees</h2>
+        <form id="taskForm">
+          <input id="taskInput" type="text" placeholder="Inscribe imperial hook..." required />
+          <button type="submit">Deploy Hegemony</button>
+        </form>
+        <ul id="taskList"></ul>
+      </section>
+
+      <section class="card" style="grid-column: span 2;">
+        <h2>Chronicles / Strategy Buffer</h2>
+        <textarea id="notes" rows="6" placeholder="Documenting territorial anomalies and sector deviations..."></textarea>
+      </section>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
